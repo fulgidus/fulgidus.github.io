@@ -16,6 +16,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
             pubDate: post.data.pubDate,
             image: post.data.image,
             slides: !!post.data.slides,
+            tags: post.data.tags,
         })
         paths.push({
             params: { slug: `${post.id}-${hash}` },
@@ -34,6 +35,7 @@ export const GET: APIRoute = async ({ props }) => {
         pubDate: post.data.pubDate,
         image: post.data.image,
         slides: !!post.data.slides,
+            tags: post.data.tags,
     })
 
     return new Response(png, {

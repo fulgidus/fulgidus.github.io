@@ -151,6 +151,7 @@ export type OgPostData = {
     image?: unknown
     /** True when the post presents a slide deck: its cover is then the first slide. */
     slides?: boolean
+    tags?: string[]
 }
 
 // Build-time cache: slug -> generated OG image data
@@ -234,6 +235,16 @@ async function loadFittedImage(image: unknown, maxW: number, maxH: number): Prom
     }
 }
 
+/** The event a talk was given at: the first tag after "talks", plus the year. */
+function talkEvent(tags: string[] | undefined, pubDate?: string | Date): string {
+    if (!tags) return ''
+    const i = tags.indexOf('talks')
+    const name = i >= 0 ? tags[i + 1] : undefined
+    if (!name || name === 'made-with-ai') return ''
+    const year = pubDate ? ` ${new Date(pubDate).getFullYear()}` : ''
+    return `${name}${year}`
+}
+
 function titleSize(title: string, withImage: boolean): number {
     const len = title.length
     if (withImage) {
@@ -284,48 +295,11 @@ async function toPng(templateHtml: string): Promise<Buffer> {
 }
 
 /**
- * For a post with a slide deck the cover is the title slide, which already
- * carries the title: the card is that slide, whole, at full height. The
- * slide is 16:9 and the card a bit wider, so the sides show a blurred,
- * darkened copy of the slide instead of plain bars.
- */
-async function renderSlideCard(image: unknown): Promise<Buffer | null> {
-    const path = imageFsPath(image)
-    if (!path) return null
-    try {
-        const meta = await sharp(path).metadata()
-        if (!meta.width || !meta.height) return null
-        const scale = Math.min(WIDTH / meta.width, HEIGHT / meta.height)
-        const width = Math.round(meta.width * scale)
-        const height = Math.round(meta.height * scale)
-        const backdrop = await sharp(path)
-            .rotate()
-            .resize(WIDTH, HEIGHT, { fit: 'cover' })
-            .blur(30)
-            .modulate({ brightness: 0.45 })
-            .toBuffer()
-        const slide = await sharp(path).rotate().resize(width, height).toBuffer()
-        return sharp(backdrop)
-            .composite([{ input: slide, left: Math.round((WIDTH - width) / 2), top: Math.round((HEIGHT - height) / 2) }])
-            .png()
-            .toBuffer()
-    } catch (error) {
-        console.warn(`${LOG} Could not read slide cover ${path}: ${error}`)
-        return null
-    }
-}
-
-/**
  * Generates an OG image PNG for the given post data.
  * With a cover image: text on the left, the whole image on the right.
  * Without one: a text-only card.
  */
 export async function renderOgPng(post: OgPostData, lang: Languages): Promise<Buffer> {
-    if (post.slides) {
-        const slideCard = await renderSlideCard(post.image)
-        if (slideCard) return slideCard
-    }
-
     const { title, description, pubDate } = post
     const logo = await getLogoDataUri()
     const ctaText = translateFrom(lang, 'og.cta')
@@ -334,18 +308,29 @@ export async function renderOgPng(post: OgPostData, lang: Languages): Promise<Bu
         : ''
 
     // Right column: up to 620px wide, the full inner height
-    const fitted = await loadFittedImage(post.image, 620, HEIGHT - PAD * 2)
+    // A talk's cover is its title slide: show it whole at 16:9, a bit smaller,
+    // and label the card with the event instead of repeating a long description.
+    const isTalk = !!post.slides
+    const fitted = isTalk
+        ? await loadFittedImage(post.image, 560, 315)
+        : await loadFittedImage(post.image, 620, HEIGHT - PAD * 2)
 
     if (fitted) {
         const gap = 44
         const textWidth = WIDTH - PAD * 2 - fitted.width - gap
         const size = titleSize(title, true)
-        const desc = description ? escapeHtml(truncateWords(description, 110)) : ''
+        const desc = !description
+            ? ''
+            : isTalk
+                ? (description.length <= 90 ? escapeHtml(description) : '')
+                : escapeHtml(truncateWords(description, 110))
+        const event = isTalk ? talkEvent(post.tags, pubDate) : ''
         return toPng(`
             <div style="display: flex; width: 100%; height: 100%; background: ${BACKGROUND}; padding: ${PAD}px; font-family: Inter, sans-serif;">
                 <div style="display: flex; flex-direction: column; justify-content: space-between; width: ${textWidth}px; margin-right: ${gap}px;">
                     ${header(logo)}
                     <div style="display: flex; flex-direction: column;">
+                        ${isTalk ? `<div style="display: flex; margin-bottom: 18px;"><span style="color: ${C.accent}; font-size: 18px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;">${escapeHtml(event ? `Talk \u00B7 ${event}` : 'Talk')}</span></div>` : ''}
                         <h1 style="color: ${C.title}; font-size: ${size}px; font-weight: 800; line-height: 1.12; margin: 0;">${escapeHtml(title)}</h1>
                         ${desc ? `<p style="color: ${C.text}; font-size: 20px; line-height: 1.4; margin: 18px 0 0 0; opacity: 0.85;">${desc}</p>` : ''}
                     </div>
