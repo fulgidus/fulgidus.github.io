@@ -96,6 +96,8 @@ const ogImage = await getOgImagePath(slug, {
   title,
   description,
   pubDate,
+  image,
+  slides: !!slides,
 });
 
 const t = useTranslate(lang);
