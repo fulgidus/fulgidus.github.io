@@ -88,14 +88,14 @@ E buona fortuna. Non sarà piacevole. Per me, ultimamente, non lo è stato. Se a
 
 ## Fonti
 
-- Ricercatori di UC Berkeley, studio di otto mesi su 200 dipendenti di un'azienda tech statunitense, febbraio 2026
-- BCG, indagine "AI brain fry" su 1.488 lavoratori, marzo 2026
-- LeadDev, Engineering Leadership Report 2026
-- Oregon State University, AI generativa e burnout, 442 sviluppatori in 56 organizzazioni, 2026
-- BetterUp Labs e Stanford Social Media Lab, indagine sul workslop su 1.150 lavoratori statunitensi, Harvard Business Review, settembre 2025
-- Linux Foundation Research, indagine tra i maintainer sullo slop da AI, ottobre 2026
-- Anthropic, "How AI assistance impacts the formation of coding skills", gennaio 2026
-- Budzyń et al., deskilling degli endoscopisti dopo l'esposizione all'AI, *The Lancet Gastroenterology & Hepatology*, 2025
-- Bainbridge, "Ironies of Automation", *Automatica*, 1983
+- [Ricercatori di UC Berkeley, studio di otto mesi su 200 dipendenti di un'azienda tech statunitense, febbraio 2026](https://hbr.org/2026/02/ai-doesnt-reduce-work-it-intensifies-it)
+- [BCG, indagine "AI brain fry" su 1.488 lavoratori, marzo 2026](https://www.bcg.com/news/5march2026-when-using-ai-leads-brain-fry)
+- [LeadDev, Engineering Leadership Report 2026](https://leaddev.com/the-engineering-leadership-report-2026)
+- [Oregon State University, AI generativa e burnout, 442 sviluppatori in 56 organizzazioni, 2026](https://arxiv.org/abs/2510.07435)
+- [BetterUp Labs e Stanford Social Media Lab, indagine sul workslop su 1.150 lavoratori statunitensi, Harvard Business Review, settembre 2025](https://hbr.org/2025/09/ai-generated-workslop-is-destroying-productivity)
+- [Linux Foundation Research, indagine tra i maintainer sullo slop da AI, ottobre 2026](https://www.linuxfoundation.org/research/oss-development-gen-ai-era-2026)
+- [Anthropic, "How AI assistance impacts the formation of coding skills", gennaio 2026](https://www.anthropic.com/research/AI-assistance-coding-skills)
+- [Budzyń et al., deskilling degli endoscopisti dopo l'esposizione all'AI, *The Lancet Gastroenterology & Hepatology*, 2025](https://doi.org/10.1016/S2468-1253%2825%2900133-5)
+- [Bainbridge, "Ironies of Automation", *Automatica*, 1983](https://doi.org/10.1016/0005-1098%2883%2990046-8)
 
 Le fotografie delle slide sono di pubblico dominio, CC BY o senza restrizioni di copyright note, con i crediti su ogni slide, via Wikimedia Commons.
