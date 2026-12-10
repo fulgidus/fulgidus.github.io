@@ -87,14 +87,14 @@ And good luck. It's not going to be pleasant. For me it hasn't been, lately. If 
 
 ## Sources
 
-- UC Berkeley researchers, eight-month study of 200 employees at a US tech company, February 2026
-- BCG, "AI brain fry" survey of 1,488 workers, March 2026
-- LeadDev, Engineering Leadership Report 2026
-- Oregon State University, generative AI and burnout, 442 developers in 56 organizations, 2026
-- BetterUp Labs and Stanford Social Media Lab, workslop survey of 1,150 US workers, Harvard Business Review, September 2025
-- Linux Foundation Research, maintainer survey on AI slop, October 2026
-- Anthropic, "How AI assistance impacts the formation of coding skills", January 2026
-- Budzyń et al., endoscopist deskilling after AI exposure, *The Lancet Gastroenterology & Hepatology*, 2025
-- Bainbridge, "Ironies of Automation", *Automatica*, 1983
+- [UC Berkeley researchers, eight-month study of 200 employees at a US tech company, February 2026](https://hbr.org/2026/02/ai-doesnt-reduce-work-it-intensifies-it)
+- [BCG, "AI brain fry" survey of 1,488 workers, March 2026](https://www.bcg.com/news/5march2026-when-using-ai-leads-brain-fry)
+- [LeadDev, Engineering Leadership Report 2026](https://leaddev.com/the-engineering-leadership-report-2026)
+- [Oregon State University, generative AI and burnout, 442 developers in 56 organizations, 2026](https://arxiv.org/abs/2510.07435)
+- [BetterUp Labs and Stanford Social Media Lab, workslop survey of 1,150 US workers, Harvard Business Review, September 2025](https://hbr.org/2025/09/ai-generated-workslop-is-destroying-productivity)
+- [Linux Foundation Research, maintainer survey on AI slop, October 2026](https://www.linuxfoundation.org/research/oss-development-gen-ai-era-2026)
+- [Anthropic, "How AI assistance impacts the formation of coding skills", January 2026](https://www.anthropic.com/research/AI-assistance-coding-skills)
+- [Budzyń et al., endoscopist deskilling after AI exposure, *The Lancet Gastroenterology & Hepatology*, 2025](https://doi.org/10.1016/S2468-1253%2825%2900133-5)
+- [Bainbridge, "Ironies of Automation", *Automatica*, 1983](https://doi.org/10.1016/0005-1098%2883%2990046-8)
 
 Photographs in the slides are public domain, CC BY or without known copyright restrictions, credited on each slide, via Wikimedia Commons.
