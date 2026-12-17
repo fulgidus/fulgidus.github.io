@@ -6,7 +6,6 @@ tags: [made-with-ai, talks, torinojs, javascript]
 draft: false
 lang: it
 translationOf: "talks/prendere-il-controllo"
-unlisted: true
 video: false
 slides:
   src: /talks/prendere-il-controllo/

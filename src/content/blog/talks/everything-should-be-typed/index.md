@@ -5,7 +5,6 @@ pubDate: 2026-05-12T19:00:00
 tags: [made-with-ai, talks, torinojs, typescript]
 draft: false
 lang: en
-unlisted: true
 video: false
 slides:
   src: /talks/everything-should-be-typed-en/

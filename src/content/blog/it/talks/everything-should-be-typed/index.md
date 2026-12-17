@@ -6,7 +6,6 @@ tags: [made-with-ai, talks, torinojs, typescript]
 draft: false
 lang: it
 translationOf: "talks/everything-should-be-typed"
-unlisted: true
 video: false
 slides:
   src: /talks/everything-should-be-typed/

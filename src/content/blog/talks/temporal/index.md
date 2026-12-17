@@ -5,7 +5,6 @@ pubDate: 2026-02-09T19:00:00
 tags: [made-with-ai, talks, torinojs, javascript, temporal]
 draft: false
 lang: en
-unlisted: true
 video: false
 slides:
   src: /talks/temporal-en/
