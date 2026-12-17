@@ -12,13 +12,29 @@ export type PageKey = typeof PAGE_KEY
 
 export type CollectionPages = CollectionEntry<PageKey>
 
+export type ProjectStatus = 'backburner' | 'done' | 'dead'
+
+export type ProjectGroupId =
+  | 'control'
+  | 'agents'
+  | 'services'
+  | 'hardware'
+  | 'experiments'
+  | 'games'
+  | 'reading'
+  | 'community'
+  | 'stale'
+  | 'cemetery'
+
 export type ProjectData = Array<{
-  title: string
+  id: ProjectGroupId
   projects: Array<{
     text: string
     description?: string
     icon?: string
     href: string
+    status?: ProjectStatus
+    years?: [number, number]
   }>
 }>
 

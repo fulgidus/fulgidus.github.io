@@ -3,7 +3,7 @@ import { projectDataByLang } from '@/data/projects'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import ListProjects from '@/components/ListProjects.vue'
 import { useTranslate, getActiveLanguages } from '@/i18n/utils'
-import { defaultLang, type Languages } from '@/i18n/ui'
+import { defaultLang, type Languages, type TranslationKeys } from '@/i18n/ui'
 
 export function getStaticPaths() {
   return getActiveLanguages().map(lang => ({
@@ -15,6 +15,15 @@ export function getStaticPaths() {
 const { lang } = Astro.props as { lang: Languages }
 const t = useTranslate(lang)
 const projectData = projectDataByLang[lang] ?? projectDataByLang[defaultLang]
+const labels = {
+  backburner: t('projects.status.backburner'),
+  done: t('projects.status.done'),
+  dead: t('projects.status.dead'),
+}
+const intros: Partial<Record<string, string>> = {
+  stale: t('projects.intro.stale'),
+  cemetery: t('projects.intro.cemetery'),
+}
 ---
 
 <BaseLayout title={t('projects.title')} description={t('projects.description')}>
@@ -25,12 +34,13 @@ const projectData = projectDataByLang[lang] ?? projectDataByLang[defaultLang]
         <div>
           {projectData.map((i) => (
             <div mb-10>
-              <h2 class="select-none relative h20 pointer-events-none font-title">
-                <span class="text-3.2em color-transparent font-bold text-stroke-1.5 text-stroke-hex-aaa op35 dark:op20 absolute top-0">
-                  {i.title}
+              <h2 class="select-none relative pointer-events-none font-title leading-none mb-6">
+                <span class="block text-2.2em sm:text-3.2em color-transparent font-bold text-stroke-1.5 text-stroke-hex-aaa op35 dark:op20">
+                  {t(`projects.group.${i.id}` as TranslationKeys)}
                 </span>
               </h2>
-              <ListProjects list={i.projects} />
+              {intros[i.id] && <p class="op50 mb-4 -mt-2">{intros[i.id]}</p>}
+              <ListProjects list={i.projects} labels={labels} faded={i.id === 'stale' || i.id === 'cemetery'} />
             </div>
           ))}
         </div>
