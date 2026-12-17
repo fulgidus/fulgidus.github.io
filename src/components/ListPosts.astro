@@ -124,15 +124,6 @@ const currentLang = getLangFromUrl(Astro.url.pathname);
                     i-ri-draft-line
                   />
                 )}
-                {post.data.tags?.includes("made-with-ai") && (
-                  <i
-                    text-hex-2a56b0
-                    dark:text-hex-7dcfff
-                    vertical-mid
-                    aria-label="Made with AI"
-                    i-ri-bard-line
-                  />
-                )}
                 {post.data.title}
               </span>
             </div>

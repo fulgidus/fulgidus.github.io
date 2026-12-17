@@ -28,13 +28,6 @@ const postHref = `${langPrefix}/posts/${removeLangFromSlug(post.id)}/`;
         </span>
       )
     }
-    {
-      post.data.tags?.includes("made-with-ai") && (
-        <span class="text-hex-2a56b0 dark:text-hex-7dcfff">
-          <i aria-label="Made with AI" vertical-mid i-ri-bard-line />{" "}
-        </span>
-      )
-    }
     <a
       data-astro-prefetch
       href={postHref}
