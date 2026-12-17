@@ -7,6 +7,7 @@ import {
     transformerDirectives,
     transformerVariantGroup,
 } from 'unocss'
+import { projectIcons } from './src/data/projects'
 
 export default defineConfig({
     // Font files and @font-face come from Astro's Fonts API (astro.config.ts, <Font> in BaseHead)
@@ -48,6 +49,8 @@ export default defineConfig({
     ],
     transformers: [transformerDirectives(), transformerVariantGroup()],
     safelist: [
+        // Project icons live in a data file, which UnoCSS does not scan
+        ...projectIcons,
         'i-ri-bard-line',
         'i-ri-draft-line',
         'i-carbon-campsite',
