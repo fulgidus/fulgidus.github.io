@@ -6,7 +6,6 @@ tags: [made-with-ai, talks, torinojs, javascript, temporal]
 draft: false
 lang: it
 translationOf: "talks/temporal"
-unlisted: true
 video: false
 slides:
   src: /talks/temporal/

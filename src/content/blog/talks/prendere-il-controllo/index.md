@@ -5,7 +5,6 @@ pubDate: 2026-01-12T19:00:00
 tags: [made-with-ai, talks, torinojs, javascript]
 draft: false
 lang: en
-unlisted: true
 video: false
 slides:
   src: /talks/prendere-il-controllo-en/
