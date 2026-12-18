@@ -79,16 +79,6 @@ const projects: ProjectEntry[] = [
     // Coding agent tools
     {
         group: 'agents',
-        text: 'pi-depo',
-        description: {
-            en: 'A declarative package manager for Pi: skills, extensions and MCP servers in one kit.yml, synced through a Gist.',
-            it: 'Un package manager dichiarativo per Pi: skill, estensioni e server MCP in un kit.yml sincronizzato via Gist.',
-        },
-        icon: 'i-ri-inbox-archive-line',
-        href: gh('fulgidus/pi-depo'),
-    },
-    {
-        group: 'agents',
         text: 'wombo-combo',
         description: {
             en: 'Orchestrates several coding agents to build features in parallel.',
@@ -269,6 +259,18 @@ const projects: ProjectEntry[] = [
         },
         icon: 'i-ri-checkbox-multiple-line',
         href: gh('fulgidus/pi-gsd'),
+        status: 'dead',
+        years: [2026, 2026],
+    },
+    {
+        group: 'cemetery',
+        text: 'pi-depo',
+        description: {
+            en: 'A declarative package manager for Pi: skills, extensions and MCP servers in one kit.yml, synced through a Gist.',
+            it: 'Un package manager dichiarativo per Pi: skill, estensioni e server MCP in un kit.yml sincronizzato via Gist.',
+        },
+        icon: 'i-ri-inbox-archive-line',
+        href: gh('fulgidus/pi-depo'),
         status: 'dead',
         years: [2026, 2026],
     },
